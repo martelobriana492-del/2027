@@ -1,0 +1,202 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nuestro universo 🖤</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#030711;color:#e4edff;
+ font-family:Georgia,serif;text-align:center;overflow-x:hidden
+}
+section{padding:35px 20px}
+.hidden{display:none!important}
+h1{color:#c4dcff;font-size:36px}
+h2{color:#a9caff}
+p{line-height:1.8}
+button{
+ background:#172b49;color:white;border:1px solid #8baedc;
+ padding:13px 22px;border-radius:25px;margin:8px;cursor:pointer
+}
+.card{
+ background:linear-gradient(145deg,#101e35,#080d19);
+ border:1px solid #506b91;border-radius:18px;
+ padding:22px;margin:15px auto;max-width:500px;
+ box-shadow:0 0 20px #172d50
+}
+input{
+ display:block;width:85%;max-width:300px;margin:15px auto;
+ padding:14px;border-radius:12px;border:1px solid #8baedc;
+ background:#101e35;color:white;text-align:center;font-size:16px
+}
+#stars{
+ position:fixed;inset:0;pointer-events:none;
+ background-image:radial-gradient(white 1px,transparent 1px),
+ radial-gradient(#8bbcff 1px,transparent 1px);
+ background-size:75px 75px,113px 113px;opacity:.35;z-index:-1
+}
+#curtain{
+ position:fixed;inset:0;background:#080b16;z-index:10;
+ display:flex;align-items:center;justify-content:center;
+ flex-direction:column;transition:transform 2s,opacity 2s
+}
+#curtain.open{transform:translateY(-110%);opacity:0}
+.star{display:inline-block;font-size:43px;margin:12px;cursor:pointer}
+#message{min-height:60px}
+</style>
+</head>
+<body>
+<div id="stars"></div>
+
+<audio id="music" loop>
+ <source src="piano.mp3" type="audio/mpeg">
+</audio>
+
+<section id="waiting">
+ <h1>Nuestro universo</h1>
+ <h2>Bry & Bladi 🖤</h2>
+ <p>Hay una sorpresa esperando por ti...</p>
+ <h2>Falta para nuestro momento</h2>
+ <h1 id="timer">Calculando...</h1>
+
+ <h2>Acceso privado de Bry 🔐</h2>
+ <input id="accessCode" type="password"
+ placeholder="Escribe tu código">
+ <button onclick="testMode()">Entrar 🖤</button>
+ <p id="error"></p>
+</section>
+
+<div id="curtain" class="hidden">
+ <h1>Nuestro universo 🖤</h1>
+ <p>Una sorpresa hecha con mucho amor.</p>
+ <button onclick="openCurtain()">Abrir nuestras cortinas ✨</button>
+</div>
+
+<main id="content" class="hidden">
+<section>
+ <h1>Bienvenido a nuestro universo</h1>
+ <h2>Bry & Bladi 🖤</h2>
+ <p>Un nuevo año comienza y no podía dejar pasar este momento sin prepararte algo especial. Todo esto es para ti, mi niño.</p>
+</section>
+
+<section>
+ <h2>⭐ Cinco recuerdos</h2>
+ <p>Toca cada estrella para descubrir un mensaje.</p>
+ <div>
+  <span class="star" onclick="memory(0)">★</span>
+  <span class="star" onclick="memory(1)">★</span>
+  <span class="star" onclick="memory(2)">★</span>
+  <span class="star" onclick="memory(3)">★</span>
+  <span class="star" onclick="memory(4)">★</span>
+ </div>
+ <div class="card" id="message">Elige una estrella 🖤</div>
+</section>
+
+<section>
+ <h2>💌 Una carta para ti</h2>
+ <div class="card">
+ <p>Mi niño:</p>
+ <p>No sé ni por dónde empezar, porq si hay algo q me cuesta es explicar con palabras todo lo q siento por ti. A veces quisiera q pudieras ver las cosas desde mis ojos para q entendieras lo especial q eres para mí y lo mucho q significas en mi vida.</p>
+ <p>No sabes lo bonito q es tenerte, saber q estás ahí y poder compartir tantas cosas contigo. Me encanta saber q tengo a alguien como tú, alguien q me hace sentir querida y q, incluso sin darse cuenta, puede cambiarme el día con un mensajito.</p>
+ <p>No te voy a decir q todo será perfecto, porq sé q no es así, pero sí quiero q sepas q tengo muchas ganas de seguir compartiendo contigo, de seguir riéndonos por cualquier bobada, de tener nuestras conversaciones y de crear muchísimos recuerdos juntos.</p>
+ <p>Ojalá este nuevo año nos traiga cosas muy bonitas. Ojalá podamos cumplir muchos de nuestros sueños y q nunca nos falten motivos para seguir sonriendo. Yo no sé qué nos espera más adelante, pero sí sé q me hace mucha ilusión q estés en mis próximos capítulos.</p>
+ <p>Y si algún día se te olvida lo mucho q te amo, vuelve a leer esto. Porq detrás de cada palabra está una niña q está muy feliz de tenerte en su vida.</p>
+ <p>Gracias por ser tú, Bladi. Y gracias por permitirme compartir este pedacito de mi vida contigo.</p>
+ <h2>Te amo muchísimo, mi niño. 🖤</h2>
+ <p>Con amor, Bry.</p>
+ </div>
+</section>
+
+<section>
+ <h2>🖤 Nuestras promesas</h2>
+ <div class="card">
+ <p>1. Prometo seguir demostrándote lo mucho q te amo.</p>
+ <p>2. Prometo tenerte paciencia, comprenderte y recordar q los dos estamos aprendiendo a construir algo bonito.</p>
+ <p>3. Prometo celebrar tus logros como si fueran míos.</p>
+ <p>4. Prometo cuidar lo bonito q estamos construyendo.</p>
+ <p>5. Prometo seguir buscando maneras de sacarte una sonrisa.</p>
+ <p>6. Prometo seguir llenando tu vida de pequeños detalles q te recuerden lo mucho q te amo.</p>
+ <p>7. Prometo seguir soñando contigo y creando recuerdos juntos.</p>
+ <p>8. Prometo q, mientras los dos queramos, seguiré eligiendo este amor y dando lo mejor de mí.</p>
+ </div>
+</section>
+
+<section>
+ <h2>🎁 Una caja para ti</h2>
+ <p>Toca cada regalo para descubrirlo.</p>
+ <button onclick="gift(0)">🎁 Carta secreta</button>
+ <button onclick="gift(1)">🎁 10 razones</button>
+ <button onclick="gift(2)">🎁 Mensajes sorpresa</button>
+ <div class="card" id="giftMessage">Tus sorpresas están esperando...</div>
+</section>
+
+<section>
+ <h2>🖤 Bry & Bladi</h2>
+ <p>En algún lugar de este universo, siempre tú.</p>
+</section>
+</main>
+
+<script>
+const target=new Date("2027-01-01T00:00:00-05:00").getTime();
+
+function updateTimer(){
+ let remaining=target-Date.now();
+ if(remaining<=0){
+  document.getElementById("waiting").classList.add("hidden");
+  document.getElementById("curtain").classList.remove("hidden");
+  clearInterval(clock);
+  return;
+ }
+ let days=Math.floor(remaining/86400000);
+ let hours=Math.floor(remaining%86400000/3600000);
+ let mins=Math.floor(remaining%3600000/60000);
+ let secs=Math.floor(remaining%60000/1000);
+ document.getElementById("timer").textContent=
+ `${days} días ${hours} h ${mins} min ${secs} s`;
+}
+const clock=setInterval(updateTimer,1000);
+updateTimer();
+
+function testMode(){
+ const code=document.getElementById("accessCode").value.trim();
+ if(code==="BRY2027"){
+  document.getElementById("waiting").classList.add("hidden");
+  document.getElementById("curtain").classList.remove("hidden");
+ }else{
+  document.getElementById("error").textContent="Código incorrecto. Inténtalo otra vez.";
+ }
+}
+
+function openCurtain(){
+ document.getElementById("curtain").classList.add("open");
+ setTimeout(()=>{
+  document.getElementById("curtain").classList.add("hidden");
+  document.getElementById("content").classList.remove("hidden");
+ },1900);
+ document.getElementById("music").play().catch(()=>{});
+}
+
+const memories=[
+ "Lo mucho q te amo. 🖤",
+ "Lo feliz q me haces.",
+ "Lo especial q eres para mí.",
+ "Todo lo q deseo vivir contigo.",
+ "Nunca olvides lo muchísimo q te amo."
+];
+function memory(i){
+ document.getElementById("message").textContent=memories[i];
+}
+
+const gifts=[
+ "Mi niño, nunca olvides lo especial q eres para mí. Te amo muchísimo. 🖤",
+ "1. Por la manera tan bonita en la q me tratas. 2. Por hacerme sentir especial. 3. Por tu forma de demostrarme amor. 4. Por cada sonrisa q me sacas. 5. Por escucharme y dedicarme tu tiempo. 6. Por ser esa personita con la q puedo ser yo misma. 7. Por todos los detalles q tienes conmigo. 8. Por hacer q hasta los días normales sean bonitos. 9. Por la tranquilidad q siento cuando hablamos. 10. Simplemente por ser tú.",
+ "Si pudieras verte con mis ojos, entenderías lo especial q eres para mí. 🖤"
+];
+function gift(i){
+ document.getElementById("giftMessage").textContent=gifts[i];
+}
+</script>
+</body>
+</html>
